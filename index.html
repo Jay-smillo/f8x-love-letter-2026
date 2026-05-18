@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>To The Love Of My Life  ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      overflow:hidden;
+      background:#0f0f0f;
+      color:white;
+      font-family:'Poppins',sans-serif;
+    }
+
+    /* BACKGROUND */
+
+    .background{
+      position:fixed;
+      width:100%;
+      height:100vh;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1920&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      z-index:-2;
+      transform:scale(1.05);
+    }
+
+    /* FLOATING HEARTS */
+
+    .heart{
+      position:absolute;
+      color:rgba(255,255,255,0.18);
+      animation:float 12s linear infinite;
+      font-size:20px;
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(110vh);
+        opacity:0;
+      }
+
+      10%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh);
+        opacity:0;
+      }
+
+    }
+
+    /* LANDING */
+
+    .landing{
+      width:100%;
+      height:100vh;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+
+      padding:20px;
+
+      text-align:center;
+    }
+
+    .title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:3rem;
+      margin-bottom:15px;
+      letter-spacing:1px;
+    }
+
+    .subtitle{
+      opacity:0.75;
+      margin-bottom:45px;
+      font-size:1rem;
+    }
+
+    /* ENVELOPE */
+
+    .envelope-wrapper{
+      width:340px;
+      height:230px;
+      position:relative;
+      cursor:pointer;
+      transition:0.4s ease;
+    }
+
+    .envelope-wrapper:hover{
+      transform:scale(1.03);
+    }
+
+    .envelope{
+      width:100%;
+      height:100%;
+      position:relative;
+      background:#d9b08c;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 25px 60px rgba(0,0,0,0.45);
+    }
+
+    .flap{
+      position:absolute;
+      width:100%;
+      height:120px;
+      background:#c48d67;
+      clip-path:polygon(0 0,100% 0,50% 100%);
+      z-index:3;
+    }
+
+    .seal{
+      position:absolute;
+      top:50%;
+      left:50%;
+
+      transform:translate(-50%,-50%);
+
+      width:70px;
+      height:70px;
+
+      background:#a52a2a;
+
+      border-radius:50%;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      z-index:4;
+
+      font-size:1.4rem;
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .tap-text{
+      margin-top:25px;
+      opacity:0.7;
+      letter-spacing:1px;
+      font-size:0.9rem;
+    }
+
+    /* LOVE LETTER PAGE */
+
+    .letter-page{
+      position:fixed;
+
+      top:0;
+      left:0;
+
+
+      width:100%;
+      height:100vh;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.78)),
+      url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=1920&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding:30px;
+
+      opacity:0;
+      visibility:hidden;
+
+      transition:1s ease;
+
+      z-index:50;
+    }
+
+    .letter-page.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .letter-card{
+
+      width:100%;
+      max-width:750px;
+
+      background:rgba(255,255,255,0.08);
+
+      border:1px solid rgba(255,255,255,0.12);
+
+      backdrop-filter:blur(14px);
+
+      border-radius:30px;
+
+      padding:50px;
+
+      transform:translateY(40px);
+
+      opacity:0;
+
+      transition:1s ease;
+
+      box-shadow:0 20px 50px rgba(0,0,0,0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+
+    }
+
+    .letter-page.show .letter-card{
+      transform:translateY(0);
+      opacity:1;
+    }
+
+    .letter-heading{
+
+      font-family:'Cormorant Garamond',serif;
+
+      font-size:3rem;
+
+      margin-bottom:30px;
+
+      text-align:center;
+
+    }
+
+    .letter-content{
+
+      line-height:2;
+
+      font-size:1.08rem;
+
+      font-weight:300;
+
+      color:rgba(255,255,255,0.92);
+
+    }
+
+    .signature{
+
+      margin-top:40px;
+
+      text-align:right;
+
+      font-family:'Cormorant Garamond',serif;
+
+      font-size:2rem;
+
+    }
+
+    .close-btn{
+
+      margin-top:40px;
+
+      width:100%;
+
+      padding:15px;
+
+      border:none;
+
+      border-radius:50px;
+
+      font-size:1rem;
+
+      cursor:pointer;
+
+      font-weight:500;
+
+      transition:0.3s ease;
+
+    }
+
+    .close-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    @media(max-width:768px){
+
+      .title{
+        font-size:2.3rem;
+      }
+
+      .letter-heading{
+        font-size:2.2rem;
+      }
+
+      .letter-card{
+        padding:35px 28px;
+      }
+
+      .letter-content{
+        font-size:1rem;
+        line-height:1.9;
+      }
+
+    }
+
+    /* PASSWORD SCREEN */
+
+.password-screen{
+
+  position:fixed;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100vh;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.85)),
+  url('your-background.jpg');
+
+  background-size:cover;
+  background-position:center;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  z-index:999;
+}
+
+.password-box{
+
+  width:90%;
+  max-width:400px;
+
+  background:rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(12px);
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  border-radius:24px;
+
+  padding:40px;
+
+  text-align:center;
+}
+
+.password-box h1{
+
+  margin-bottom:15px;
+
+  font-size:2rem;
+}
+
+.password-box p{
+
+  opacity:0.75;
+
+  margin-bottom:25px;
+}
+
+.password-box input{
+
+  width:100%;
+
+  padding:15px;
+
+  border:none;
+
+  border-radius:14px;
+
+  margin-bottom:18px;
+
+  font-size:1rem;
+
+  outline:none;
+}
+
+.password-box button{
+
+  width:100%;
+
+  padding:15px;
+
+  border:none;
+
+  border-radius:50px;
+
+  font-size:1rem;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:0.3s ease;
+}
+
+.password-box button:hover{
+
+  transform:translateY(-2px);
+}
+
+.error-message{
+
+  margin-top:15px;
+
+  color:#ff7b7b;
+
+  display:none;
+}
+
+  </style>
+</head>
+
+<body>
+    <!-- PASSWORD SCREEN -->
+
+<div class="password-screen" id="passwordScreen">
+
+  <div class="password-box">
+
+    <h1>Private Access ❤️</h1>
+
+    <p>
+      Enter the secret password to continue (Hint: It's a special date for us)
+    </p>
+
+    <input 
+      type="password" 
+      id="passwordInput" 
+      placeholder="Enter password"
+    >
+
+    <button onclick="checkPassword()">
+      Unlock
+    </button>
+
+    <div class="error-message" id="errorMessage">
+      Incorrect password
+    </div>
+
+  </div>
+
+</div>
+
+  <div class="background"></div>
+
+  <!-- HEARTS -->
+
+  <div class="heart" style="left:10%; animation-delay:0s;">❤</div>
+  <div class="heart" style="left:25%; animation-delay:2s;">❤</div>
+  <div class="heart" style="left:50%; animation-delay:5s;">❤</div>
+  <div class="heart" style="left:75%; animation-delay:1s;">❤</div>
+  <div class="heart" style="left:90%; animation-delay:4s;">❤</div>
+
+  <!-- MAIN SCREEN -->
+
+  <section class="landing">
+
+    <div class="title">
+      A Letter For You, My Love  ❤️
+    </div>
+
+    <div class="subtitle">
+      Tap the envelope to open your message
+    </div>
+
+    <div class="envelope-wrapper" onclick="openLetter()">
+
+      <div class="envelope">
+
+        <div class="flap"></div>
+
+        <div class="seal">
+          ❤
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="tap-text">
+      Open Carefully ✨
+    </div>
+
+  </section>
+
+  <!-- LETTER -->
+
+  <section class="letter-page" id="letterPage">
+
+    <div class="letter-card">
+
+      <div class="letter-heading">
+        To My Favourite Person❤️❤️
+      </div>
+
+      <div class="letter-content">
+
+        As we hit 1year and 7months today, I just want you to know
+        how deeply grateful I am to have you by my side. You have 
+        changed my perspective on love and happiness, and I cherish every moment we share❤️❤️.
+        
+        <br><br>
+
+        If this season has taught me anything, it's that our love is a beautiful journey, full of growth, 
+        understanding, and endless support. I am so excited for all the adventures that lie ahead for us❤️.
+        I am a happy man because of you, because you chose to love me, be with me and give me you heart❤️.
+        I promise to always cherish and protect the love we have, and to continue building a future filled with joy, laughter, and endless love❤️❤️.
+
+        <br><br>
+
+       Let this journey of Love be one for the guinness world records,
+       because I have never loved anyone as much as I love you❤️, and I don't think I ever will.
+       I Love You, Now and Always ✨❤️❤️
+        <br><br>
+       You are Loved, Seen and Appreciated, Always and Forever.
+         <br><br>
+
+         Happy 1year and 7months Anniversary, My Love✨❤️❤️. Here's to many more months and years of love, laughter, and happiness together❤️❤️.
+
+      </div>
+
+      <div class="signature">
+        — Your Boyfriend (Felix Bonsu) ❤️
+      </div>
+
+      <button class="close-btn" onclick="closeLetter()">
+        Close Letter
+      </button>
+
+    </div>
+
+  </section>
+
+  <script>
+
+    function openLetter(){
+
+      document
+      .getElementById('letterPage')
+      .classList.add('show');
+
+    }
+
+    function closeLetter(){
+
+      document
+      .getElementById('letterPage')
+      .classList.remove('show');
+
+    }
+
+  </script>
+  <script>
+
+  function checkPassword(){
+
+    const correctPassword = "19/10/2024";
+
+    const userPassword =
+    document.getElementById("passwordInput").value;
+
+    if(userPassword === correctPassword){
+
+      document
+      .getElementById("passwordScreen")
+      .style.display = "none";
+
+    }else{
+
+      document
+      .getElementById("errorMessage")
+      .style.display = "block";
+
+    }
+
+  }
+
+</script>
+
+</body>
+</html>
